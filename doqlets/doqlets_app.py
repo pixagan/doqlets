@@ -200,9 +200,9 @@ class DoqletsApp:
 
 
         @self.api.get("/api/documents/cards/{project_id}/{doc_id}")
-        async def load_page_cards(project_id: str, doc_id: str):
+        async def load_document_cards(project_id: str, doc_id: str):
 
-            cards, page_model = await self.doqlets.load_page_cards(project_id, doc_id)
+            cards, page_model = await self.doqlets.load_document_cards(project_id, doc_id)
 
 
             return {"cards": cards, "page_model": page_model}
@@ -210,13 +210,13 @@ class DoqletsApp:
 
 
         @self.api.post("/api/documents/text/{project_id}")
-        async def add_data(project_id: str, data_in:DataInput):
+        async def add_document(project_id: str, data_in:DataInput):
 
 
             data  = data_in.data
             title = data_in.title
 
-            return_doc, merged_blocks = await self.doqlets.add_data(project_id, data, title)
+            return_doc, merged_blocks = await self.doqlets.add_document(project_id, data, title)
 
             return {"document": return_doc, "merge_requests": merged_blocks}
 
@@ -327,15 +327,6 @@ class DoqletsApp:
 
 
 
-        @self.api.get("/api/blocks/chat/chat/{project_id}")
-        async def get_agent_runs(project_id: str):
-
-            tasks = await self.doqlets.get_agent_runs(project_id)
-
-            # tasks = self.db.load_documents("task", {"project_id": project_id})
-            # for task in tasks:
-            #     task["_id"] = str(task["_id"])
-            return {"tasks": tasks}
 
         @self.api.post("/api/answer/{project_id}")
         async def answer_query(project_id: str, chat_in:BlockChatInput):
@@ -350,6 +341,16 @@ class DoqletsApp:
 
 
  
+        @self.api.get("/api/blocks/chat/history/{project_id}")
+        async def get_chat_history(project_id: str):
+
+            tasks = await self.doqlets.get_chat_history(project_id)
+
+            # tasks = self.db.load_documents("task", {"project_id": project_id})
+            # for task in tasks:
+            #     task["_id"] = str(task["_id"])
+            return {"tasks": tasks}
+
 
 
         #---------------------------------- Usage -------------------

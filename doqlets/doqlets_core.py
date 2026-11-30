@@ -226,7 +226,7 @@ class Doqlets:
         return status
 
 
-    async def load_page_cards(self, project_id, doc_id):
+    async def load_document_cards(self, project_id, doc_id):
 
         try:
             cards = await self.db.load_documents("cards", {"doc_id":doc_id})
@@ -245,7 +245,7 @@ class Doqlets:
 
 
 
-    async def add_data(self, project_id, data, title):
+    async def add_document(self, project_id, data, title):
 
         try:
 
@@ -341,7 +341,7 @@ class Doqlets:
 
     # ---------------------------- Blocks --------------------------------------------
 
-    async def add_block(self, project_id,  title, block_type, rules, context, block_description):
+    async def add_block(self, project_id,  title, block_type, rules, context="", block_description = ""):
 
         try:
 
@@ -548,7 +548,7 @@ class Doqlets:
 
 
 
-    async def chat_blocks(self, project_id, query, blocks, model):
+    async def chat_blocks(self, project_id, query, blocks, model=""):
 
         try:
 
@@ -609,7 +609,7 @@ class Doqlets:
 
 
 
-    async def get_agent_runs(self, project_id):
+    async def get_chat_history(self, project_id):
 
         try:
 
