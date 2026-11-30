@@ -104,42 +104,34 @@ print("Chat Response : ", chat_response)
 
 ## API Guide
 
-| Section | Method | Route | What is does |
+| Section | Method | Route | What it does |
 |---|---|---|---|
-
 | Projects | | | |
-
-| | GET | /api/projects | |
-| | POST |  /api/projects | |
-| | GET |  /api/projects/:project_id | |
-| | DELETE |  /api/projects/:project_id | |
-
+| | GET | `/api/projects` | List projects |
+| | POST | `/api/projects` | Create a project |
+| | GET | `/api/projects/:project_id` | Load one project |
+| | DELETE | `/api/projects/:project_id` | Delete a project |
 | Documents | | | |
-
-| | GET |  /api/documents/:project_id | |
-| | GET |  /api/documents/:project_id/:doc_id | |
-| | DELETE |  /api/documents/:project_id/:doc_id | |
-| | GET |  /api/documents/cards/:project_id/:doc_id | |
-| | POST |  /api/documents/text/:project_id | |
-
+| | GET | `/api/documents/:project_id` | List documents in a project |
+| | GET | `/api/documents/:project_id/:doc_id` | Load one document |
+| | DELETE | `/api/documents/:project_id/:doc_id` | Delete a document |
+| | GET | `/api/documents/cards/:project_id/:doc_id` | Load a document's cards |
+| | POST | `/api/documents/text/:project_id` | Add a text document |
 | Blocks | | | |
-
-| | POST |  /api/blocks/:project_id | |
-| | GET |  /api/blocks/:project_id/:block_id | |
-| | PUT |  /api/blocks/index/:project_id/:block_id | |
-| | DELETE |  /api/blocks/:project_id/:block_id | |
-| | GET |  /api/blocks/:project_id | |
-| | PUT |  /api/blocks/update/markdown/:project_id/:block_id | |
-| | PUT |  /api/blocks/update/rules/:project_id/:block_id | |
-| | GET |  /api/blocks/chat/chat/:project_id | |
-| | POST |  /api/blocks/chat/:project_id | |
-| | POST |  /api/blocks/retrieve/:project_id | |
-| | POST |  /api/asnwer/:project_id | |
-
-| Other/ Config | | | |
-
-| | GET /api/usage/:project_id | |
-| | GET /api/logs/:project_id | |
+| | POST | `/api/blocks/:project_id` | Create a block |
+| | GET | `/api/blocks/:project_id` | List blocks in a project |
+| | GET | `/api/blocks/:project_id/:block_id` | Load one block |
+| | PUT | `/api/blocks/index/:project_id/:block_id` | Index a block |
+| | DELETE | `/api/blocks/:project_id/:block_id` | Delete a block |
+| | PUT | `/api/blocks/update/markdown/:project_id/:block_id` | Update block markdown |
+| | PUT | `/api/blocks/update/rules/:project_id/:block_id` | Update block rules |
+| | GET | `/api/blocks/chat/history/:project_id` | Load chat history |
+| | POST | `/api/blocks/chat/:project_id` | Chat with blocks |
+| | POST | `/api/blocks/retrieve/:project_id` | Retrieve relevant blocks |
+| | POST | `/api/answer/:project_id` | Answer a query from blocks |
+| Other | | | |
+| | GET | `/api/usage/:project_id` | Load project usage |
+| | GET | `/api/logs/:project_id` | Load project logs |
 
 
 

@@ -211,7 +211,9 @@ def load_project_cards_for_search(project_id):
         card_info.append({
             "card_id": str(card["_id"]),
             "card_type": card["card_type"],
-            "card_keypoints": card["keypoints"]
+            "card_keypoints": card["keypoints"],
+            "card_title": card["title"],
+            "key_metadata": card["key_metadata"]
         })
 
         #card_dict[str(card["_id"])] = index
@@ -271,7 +273,7 @@ def card_block_matching(cards, blocks, project_id):
     messages = [
         {
             "role":"system",
-            "content":"""You job is to check if content cards are relevant to provided content blocks. 
+            "content":"""Your job is to check if content cards are relevant to provided content blocks. 
             For this task, you are provided a list of the key points of each card with the card's id. You are also provided with the block's rules telling you what each block is about.
             Compare the card's keypoints with the block's rules and determine which cards are relevant to the block.
             You will respond with relevant cards for each block. If there are no relevant cards for the block, respond with an empty array. 
