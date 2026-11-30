@@ -20,18 +20,18 @@ from laeyerz.flow.Node import Node
 from laeyerz.utils.KeyManager import KeyManager
 
 
-from doqlets.SampleCards import cards as sample_cards
-from doqlets.CardTypes import card_types
+from doqlets.sample_cards import cards as sample_cards
+from doqlets.card_types import card_types
 
-from doqlets.llms.OpenAINode import OpenAINode as LLM
-from doqlets.datastores.MongoNode import MongoNode as Mongo
-from doqlets.datastores.ChromaNode import ChromaNode
+from doqlets.llms.openai_node import OpenAINode as LLM
+from doqlets.datastores.mongo_node import MongoNode as Mongo
+from doqlets.datastores.chroma_node import ChromaNode
 
-from doqlets.AgentBlockUpdate import block_update_agent
+from doqlets.agent_block_update import block_update_agent
 
 
-from doqlets.ConfigModel import ConfigModel
-from doqlets.CostModel import UsageModel
+from doqlets.config_model import ConfigModel
+from doqlets.cost_model import UsageModel
 
 #from ttclient.FlowTracker import FlowTracker
 #from ttclient.TaskTracker import TaskTracker

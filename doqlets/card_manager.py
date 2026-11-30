@@ -17,7 +17,7 @@ from laeyerz.flow.Node import Node
 
 from laeyerz.utils.KeyManager import KeyManager
 
-from doqlets.datastores.MongoNode import MongoNode
+from doqlets.datastores.mongo_node import MongoNode
 
 class CardManager:
 

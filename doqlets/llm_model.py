@@ -15,8 +15,8 @@
 
 from laeyerz.flow.Node import Node
 
-from doqlets.llms.OpenAINode import OpenAINode
-from doqlets.CostModel import UsageModel
+from doqlets.llms.openai_node import OpenAINode
+from doqlets.cost_model import UsageModel
 
 
 class LLMModel(Node):

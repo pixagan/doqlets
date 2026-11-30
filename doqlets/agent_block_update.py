@@ -22,11 +22,11 @@ from laeyerz.utils.KeyManager import KeyManager
 
 from laeyerz.agent.Agent import Agent
 
-from doqlets.llms.OpenAINode import OpenAINode as LLM
-from doqlets.datastores.MongoNode import MongoNode as Mongo
-from doqlets.datastores.ChromaNode import ChromaNode
+from doqlets.llms.openai_node import OpenAINode as LLM
+from doqlets.datastores.mongo_node import MongoNode as Mongo
+from doqlets.datastores.chroma_node import ChromaNode
 
-from doqlets.ConfigModel import ConfigModel
+from doqlets.config_model import ConfigModel
 
 import simplejson as json
 

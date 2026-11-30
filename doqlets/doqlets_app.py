@@ -43,7 +43,7 @@ import json
 
 
 
-from doqlets.Doqlets import Doqlets
+from doqlets.doqlets_core import Doqlets
 
 
 class ProjectCreate(BaseModel):

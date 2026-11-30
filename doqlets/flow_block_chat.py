@@ -19,12 +19,12 @@ from laeyerz.flow.Node import Node
 from laeyerz.utils.KeyManager import KeyManager
 #from nodes.ChromaNode import ChromaNode
 
-from doqlets.llms.OpenAINode import OpenAINode as LLM
+from doqlets.llms.openai_node import OpenAINode as LLM
 
-from doqlets.datastores.MongoNode import MongoNode
+from doqlets.datastores.mongo_node import MongoNode
 
-from doqlets.ConfigModel import ConfigModel
-from doqlets.CostModel import UsageModel
+from doqlets.config_model import ConfigModel
+from doqlets.cost_model import UsageModel
 
 from bson import ObjectId
 

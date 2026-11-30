@@ -13,20 +13,24 @@
 # limitations under the License.
 # Created: Anil Variyar
 
-from doqlets.FlowRetrieveRelevant import retrieve_relevant_blocks
-from doqlets.FlowBlockChat import load_blocks, answer_query
 
-async def find_query_answer(project_id, query, blocks, model):
+from laeyerz.utils.KeyManager import KeyManager
 
-    context = []
+from doqlets.datastores.mongo_node import MongoNode
 
-    if(len(blocks) > 0):
-        context = load_blocks(blocks)
+#The context relevant to a project that can be references by a block
+class ContextModel:
 
-    else:
-        context = await retrieve_relevant_blocks(project_id, query)
+    def __init__(self, context):
+        self.km = km["FileStore"]
+        self.db = MongoNode("DoqletsDB", config={"MONGO_URI": self.km["MONGO_URI"], "MONGO_DB": self.km["MONGO_DB"]})
 
 
-    answer = answer_query(project_id, query, context)
+    def add_context(self, project_id, context):
+        self.db.add_document(project_id, context)
 
-    return answer
+    def get_context(self):
+        return self.context
+
+    def set_context(self, context):
+        self.context = context

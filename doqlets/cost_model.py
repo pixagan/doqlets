@@ -13,7 +13,7 @@
 # limitations under the License.
 # Created: Anil Variyar
 
-from doqlets.datastores.MongoNode import MongoNode
+from doqlets.datastores.mongo_node import MongoNode
 
 from laeyerz.utils.KeyManager import KeyManager
 
