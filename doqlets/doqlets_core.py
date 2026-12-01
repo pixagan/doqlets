@@ -31,6 +31,7 @@ load_dotenv()
 from laeyerz.utils.KeyManager import KeyManager
 from laeyerz.flow.Flow import Flow
 from laeyerz.flow.Node import Node
+from laeyerz.observe.tower_connector import TowerConnector
 #from laeyerz.observe.TowerConnector import TowerConnector
 
 from doqlets.datastores.mongo_node import MongoNode
@@ -82,7 +83,9 @@ class Doqlets:
 
         self.usage_model = UsageModel()
 
-        #self.tower_connector = TowerConnector("DoqletsTower", config={})
+        self.tc = TowerConnector("DoqletsTower", {
+"tower_url": "http://localhost:6340"
+})
 
     
     async def load_projects(self):
@@ -279,6 +282,19 @@ class Doqlets:
                 "llm_model": "gpt-5.1"
             }
             flow_response = await self.task_manager.run_task(self.docToCardsFlow, d2c_inputs)
+ 
+
+            d2c_model = {
+                "project_id": self.km["TT_PROJECT_ID"],
+                "flow_id": self.km["TT_FLOW_D2C"],
+                "name": "D2C Workflow",
+                "tasker_type": "workflow"
+            }
+
+            self.tc.trace_flow("D2C Flow", d2c_model, d2c_inputs, flow_response["outputs"], flow_response["steps"], {}, self.docToCardsFlow.state.state,  {})
+
+
+
 
             #flow_response = self.docToCardsFlow.run({
             #     "data": data,
@@ -309,6 +325,16 @@ class Doqlets:
 
             #flow_res = addToPagesFlow.run(a2p_inputs)
             print("Flow Res : ", flow_res)
+
+            a2p_model = {
+                "project_id": self.km["TT_PROJECT_ID"],
+                "flow_id": self.km["TT_FLOW_A2B"],
+                "name": "A2B Workflow",
+                "tasker_type": "workflow"
+            }
+
+            self.tc.trace_flow("A2B Flow", a2p_model, a2p_inputs, flow_res["outputs"], flow_res["steps"], {}, self.addToBlockFlow.state.state,  {})
+
 
             merge_requests = flow_res["outputs"]["MergeBlocks|merge_blocks|merge_summary"]
 
@@ -422,6 +448,18 @@ class Doqlets:
             flow_res = await self.task_manager.run_task(self.dataToBlocksFlow, inputs)
 
             #flow_res = dataToBlocksFlow.run(inputs)
+
+
+            ib_model = {
+                "project_id": self.km["TT_PROJECT_ID"],
+                "flow_id": self.km["TT_FLOW_IB"],
+                "name": "IB Workflow",
+                "tasker_type": "workflow"
+            }
+
+            self.tc.trace_flow("IB Flow", ib_model, inputs, flow_res["outputs"], flow_res["steps"], {}, self.dataToBlocksFlow.state.state,  {})
+
+
 
             merge_requests = flow_res["outputs"]["MergeBlocks|merge_blocks|merge_summary"]
             usage_model = flow_res["outputs"]["CollateAIUsage|collate_ai_usage|usage_model"]

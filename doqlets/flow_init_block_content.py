@@ -505,7 +505,7 @@ def merge_blocks(cards, block, block_rules, project_id):
    
         merged_block_usage.append({
             "action": "block_merge",
-            "metadata" :{"block_id": block_id},
+            "metadata" :{"block_id": str(block_id)},
             "model": config.config["workflow_llm"], 
             "prompt_tokens": agent_response["usage"]["prompt_tokens"], 
             "completion_tokens": agent_response["usage"]["completion_tokens"],
@@ -583,7 +583,7 @@ mergeBlocksNode.set_function("merge_blocks", merge_blocks, {}, mergeBlocksNode_i
 def collate_ai_usage(project_id, block_matching_usage, merge_block_usage):
 
     usage_model = {
-        "project_id": project_id,
+        "project_id": str(project_id),
         "usage": []
     }
 

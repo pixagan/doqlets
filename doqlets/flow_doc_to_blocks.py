@@ -182,7 +182,7 @@ def card_block_matching(cards, blocks, project_id):
         {
             "role":"system",
             "content":"""Your job is to check if content cards are relevant to smart blocks, which are extracted and processed information. 
-            For this task, you are provided a list of the key points of each card with the card's id. You are also provided with a list of blocks wach containing the block's id and the block's rules telling you what each block is about.
+            For this task, you are provided a list of the key points of each card with the card's id. You are also provided with a list of blocks which containing the block's id and the block's rules telling you what each block is about.
             Compare the card's keypoints, title and any metadata provided with the block's rules and determine which cards are relevant to which blocks.
             You will respond with relevant card for each block. You can have blocks that don't have a relevant card. 
 
