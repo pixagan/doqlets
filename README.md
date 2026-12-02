@@ -22,7 +22,7 @@ This version of doqlets is available at the Apache 2.0 license.
 ### Download and Install
 
 #### Clone Repo
-git clone 
+git clone https://github.com/pixagan/doqlets.git
 
 #### Install
 

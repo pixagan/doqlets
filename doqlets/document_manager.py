@@ -31,36 +31,28 @@ class DocumentManager(Node):
 
 
 
-    def add_document(self, project_id, title, data, storage_mode="file", keep_document=True):
+    def add_document(self, project_id, doc_id, data, title, storage_mode="file", metadata={}):
         print("Add Document")
 
+
         if(storage_mode == "db"):
+
+            #created_document = self.store_db(project_id, data, title)
 
             doc = {
                 "title": title,
                 "data": data,
+                "document_id": str(doc_id),
             }
 
             created_document = self.db.create_document("document_data", doc)
 
-            new_document = {
-            "project_id":project_id,
-            "title": storage_mode,
-            "source": source_mode,   #db, file, cloud, web.
-            "doc_id": str(created_document.inserted_id),
-            "keep_document": keep_document,
-            "metadata":{
-                "db_id": str(created_document.inserted_id),
-                }
-            }
-
-
-        created_doc = self.db.create_document("documents", new_document)
-
-        doc_id = str(created_doc.inserted_id)
+            return created_document
 
 
         elif(storage_mode == "file"):
+
+            #self.store_file(project_id, data, title)
 
             document_name = title.strip().replace(" ", "_")
             file_path = os.path.join(self.file_store_path, document_name + ".txt")
@@ -68,55 +60,92 @@ class DocumentManager(Node):
             with open(file_path, "w") as f:
                 json.dump(data, f)
 
-            new_document = {
-                "project_id":project_id,
-                "title": storage_mode,
-                "source": source_mode,   #db, file, cloud, web.
-                "doc_id": str(created_document.inserted_id),
-                "keep_document": keep_document,
-                "metadata":{
-                    "filename": document_name + ".txt",
-                    "file_path": file_path,
-                    }
+            created_document = {
+
             }
 
-
-            created_doc = self.db.create_document("documents", new_document)
-
-            doc_id = str(created_doc.inserted_id)
+            return created_document
 
 
 
 
+    def load_document(self, project_id, document_id, storage_mode="db"):
 
-    def load_document(self, doc_id):
 
-        doc      = self.db.load_document_id("documents", doc_id)
+        if(storage_mode == "db"):
 
-        print("doc ", doc)
+            #self.retrieve_db(doc["doc_id"])
 
-        if(doc["source"] == "db"):
+            print("document_id ", project_id, document_id, storage_mode)
 
-            document = self.db.load_document_id("document_data", doc["doc_id"])
+            document = self.db.load_document("document_data", {"document_id": document_id})
             
             print("document ", document)
 
-        elif(doc["source"] == "file"):
-            pass
+            return document
+
+
+        elif(storage_mode == "file"):
+
+            self.retrieve_file(doc["file_path"])
+            
 
     
 
+    def delete_document(self, project_id, document_id, storage_mode="db"):
 
-    def delete_document(self, doc_id):
 
-        doc      = self.db.load_document_id("documents", doc_id)
+        if(storage_mode == "db"):
 
-        if(doc["source"] == "db"):
-            self.db.delete_document_id("document_data", doc["doc_id"])
+            document = self.db.load_document("document_data", {"document_id": document_id})
+            self.db.delete_document_id("document_data", str(document["_id"]))
             
-        elif(doc["source"] == "file"):
+        elif(storage_mode == "file"):
             pass
 
 
         self.db.delete_document_id("documents", doc_id)
 
+
+
+
+
+
+    def store_file(self, project_id, data, title):
+
+        document_name = title.strip().replace(" ", "_")
+        file_path = os.path.join(self.file_store_path, document_name + ".txt")
+
+        with open(file_path, "w") as f:
+            json.dump(data, f)
+
+        return file_path
+
+
+    def store_db(self, project_id, data, title):
+
+        doc = {
+            "title": title,
+            "data": data,
+        }
+
+        created_document = self.db.create_document("document_data", doc)
+
+        return created_document
+
+
+
+
+    def retrieve_file(self, file_path):
+
+        document_name = title.strip().replace(" ", "_")
+        file_path = os.path.join(self.file_store_path, document_name + ".txt")
+        
+        with open(file_path, "r") as f:
+            data = json.load(f)
+        return data
+
+
+    def retrieve_db(self, doc_id):
+        document = self.db.load_document_id("document_data", doc_id)
+        return document["data"]

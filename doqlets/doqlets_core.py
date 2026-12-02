@@ -53,7 +53,7 @@ from doqlets.flow_answer import find_query_answer
 
 from doqlets.task_manager import TaskManager
 
-#from DocumentManager import DocumentManager
+from doqlets.document_manager import DocumentManager
 
 from doqlets.cost_model import UsageModel
 import json
@@ -84,8 +84,14 @@ class Doqlets:
         self.usage_model = UsageModel()
 
         self.tc = TowerConnector("DoqletsTower", {
-"tower_url": "http://localhost:6340"
-})
+            "tower_url": "http://localhost:6340"
+        })
+
+        self.document_manager = DocumentManager(name="DocManager",config={
+            "MONGO_URI": self.km["MONGO_URI"],
+            "MONGO_DB": self.km["MONGO_DB"],
+            "FILE_STORE": self.km["FILE_STORE"]
+        })
 
     
     async def load_projects(self):
@@ -200,7 +206,9 @@ class Doqlets:
 
             print("doc ", doc)
 
-            document = await self.db.load_document_id("document_data", doc["doc_id"])
+            document = self.document_manager.load_document(project_id, str(doc["_id"]), doc["source"])
+
+            #document = await self.db.load_document("document_data", {"document_id": str(doc["_id"])})
             
             print("document ", document)
 
@@ -217,6 +225,12 @@ class Doqlets:
     async def delete_document(self, project_id, doc_id):
 
         try:
+
+            doc = self.db.load_document_id("documents", doc_id)
+
+            self.document_manager.delete_document(project_id, str(doc["_id"]), doc["source"])
+
+            #await self.db.delete_document("document_data", {"document_id": str(doc_id)})
 
             await self.db.delete_document_id("documents", doc_id)
 
@@ -237,42 +251,59 @@ class Doqlets:
                 card["_id"] = str(card["_id"])
 
 
-            page_model = await self.db.load_document("pages", {"uid":page_uid})
-            page_model["_id"] = str(page_model["_id"])
+            # page_model = await self.db.load_document("pages", {"uid":page_uid})
+            # page_model["_id"] = str(page_model["_id"])
 
         except Exception as e:
             print("Error loading page cards ", e)
             return [], {}
 
-        return cards, page_model
+        return cards
 
 
 
-    async def add_document(self, project_id, data, title):
+    async def add_document(self, project_id, data, title, storage_mode="db", keep_document=True):
 
         try:
-
-            doc = {
-                "title": title,
-                "data": data,
-            }
-
-            created_document = await self.db.create_document("document_data", doc)
-
 
             new_document = {
                 "project_id":project_id,
                 "title": title,
-                "source": "db",   #db, file, cloud, web.
-                "doc_id": str(created_document.inserted_id),
+                "source": storage_mode,   #db, file, cloud, web.
+                "keep_document": keep_document,
+                "metadata":{
+                    
+                }
             }
-
-
+              
             created_doc = await self.db.create_document("documents", new_document)
-
             doc_id = str(created_doc.inserted_id)
 
+
+            if(keep_document == True):
+
+                project = await self.db.load_document_id("projects", project_id)
+
+                metadata = {
+                    "project_name": project["name"]
+                }
+
+                created_document = self.document_manager.add_document(project_id, doc_id, data, title, storage_mode, metadata)
+
+            
+
+            # doc = {
+            #     "title": title,
+            #     "data": data,
+            # }
+
+            # created_document = await self.db.create_document("document_data", doc)
+
+
             print("Extracting chunks from Document provided")
+
+
+
 
 
             d2c_inputs = {

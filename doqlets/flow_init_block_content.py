@@ -39,6 +39,8 @@ from doqlets.agent_block_update import block_search_related_agent
 from doqlets.config_model import ConfigModel
 from doqlets.cost_model import UsageModel
 
+from laeyerz.observe.tower_connector import TowerConnector
+
 import simplejson as json
 
 
@@ -60,6 +62,11 @@ llm_config_merge={
 
 db = Mongo("DoqletsDB", config={"MONGO_URI": km["MONGO_URI"], "MONGO_DB": km["MONGO_DB"]})
 
+
+
+tc = TowerConnector("DoqletsTower", {
+"tower_url": "http://localhost:6340"
+})
 
 findrelevantblocks_llm = LLM('FindRelevantBlocks', config=llm_config)
 
@@ -307,6 +314,16 @@ def card_block_matching(cards, blocks, project_id):
     usage_model.update_usage(project_id, "card_block_matching", config.config["workflow_llm"], response["tokens"]["prompt_tokens"], response["tokens"]["completion_tokens"])
 
     #print("Merge Requests : ", merge_requests)
+
+    tracker_llm_model = {
+        "model":config.config["workflow_llm"],
+        "vendor":"openai",
+    }
+    params = {
+      "project_id": km["TT_PROJECT_ID"]
+    }
+    tracker_res = tc.trace_llm(tracker_llm_model, messages, response, params)
+    print("Tracker Response : ", tracker_res)
 
     matching_usage = {
         "action": "card_block_matching",
