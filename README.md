@@ -12,11 +12,21 @@ This version of doqlets is available at the Apache 2.0 license.
 ## Installing Doqlets
 
 ### Dependencies
-- Laeyerz
-- Open AI API
-- Mongo DB
-- Chroma DB
-- Sqlite (coming soon)
+Doqlets is is built on the Laeyerz library (graph based workflow builder).Laeyerz has only basic python dependencies and can be downloaded from git.
+
+It uses a Mongo db to store blocks and OpenAI's LLM for LLM calls (more coming soom). ( An Sqlite option will be available soon)
+
+It also uses ChromaDB as a vector store.
+Below are quick links to installation instructions for all of these.
+
+| Dependency | Installation Reference | 
+|---|---|
+| Laeyerz | https://laeyerz.com/docs/getting-started |
+| OpenAI SDK | https://developers.openai.com/api/reference/python |
+| Mongo DB | https://www.mongodb.com/try/download/community |
+| Chroma DB | https://docs.trychroma.com/docs/overview/getting-started |
+
+#### Checkout the Dependencies.md file for how to install dependencies
 
 
 ### Download and Install
@@ -39,15 +49,17 @@ python DoqletsApp.py
 
 
 ## Config For App
+#### Add a .env in the doqlets/doqlets folder (location might change). 
+Parameters to be included in your .env
 
-### LLM API
-
-### MongoDB DB run
-
+OPENAI_API_KEY = your-openai-api-key
+MONGO_URI = path to you mongodb server
+MONGO_DB = Mongo database name on server
+CHROMA_PATH =  path to chroma data store
+FILE_STORE = path to a file store where copies of files can be stored instead of on DB (upcoming)
 
 
 ### Use in script (locally not server)
-
 
 ## How it works
 Adding documents/information.
@@ -101,6 +113,14 @@ chat_response = await doq.chat_blocks(project_id, "What is the key issue the cus
 print("Chat Response : ", chat_response)
 ```
 
+
+### To Deplot Doqlets as a Server
+#### Navigate to the doqlets/doqlets folder and run the doqlets_app.py
+```bash
+python doqlets_app.py
+```
+
+The routes exposed by the server are shown below.
 
 ## API Guide
 
