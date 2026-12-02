@@ -76,11 +76,11 @@ class DocumentManager(Node):
 
             #self.retrieve_db(doc["doc_id"])
 
-            print("document_id ", project_id, document_id, storage_mode)
+            #print("document_id ", project_id, document_id, storage_mode)
 
             document = self.db.load_document("document_data", {"document_id": document_id})
             
-            print("document ", document)
+            #print("document ", document)
 
             return document
 

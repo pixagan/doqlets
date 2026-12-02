@@ -323,7 +323,7 @@ def card_block_matching(cards, blocks, project_id):
       "project_id": km["TT_PROJECT_ID"]
     }
     tracker_res = tc.trace_llm(tracker_llm_model, messages, response, params)
-    print("Tracker Response : ", tracker_res)
+    #print("Tracker Response : ", tracker_res)
 
     matching_usage = {
         "action": "card_block_matching",
@@ -394,7 +394,7 @@ cardBlockMatchingNode.set_function("card_block_matching", card_block_matching, {
 
 
 def load_relevant_cards(card_list, all_cards):
-    print("Load relevant cards : ", card_list)
+    #print("Load relevant cards : ", card_list)
 
     #for page in page merge
 

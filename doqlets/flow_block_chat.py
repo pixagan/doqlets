@@ -70,7 +70,7 @@ def find_relevant_blocks(query: str):
 #semantic search
 def load_blocks(blocks: list):
 
-    print("blocks ", blocks)
+    #print("blocks ", blocks)
 
     block_ids = []
 

@@ -136,7 +136,7 @@ cardInfoExtractionNode.set_function("card_info_extraction", extract_doc_search_c
 
 
 def load_relevant_blocks(project_id):
-    print("Load blocks ")
+    #print("Load blocks ")
 
     #for page in page merge
 
@@ -179,8 +179,8 @@ loadRelevantBlocksNode.set_function("load_relevant_blocks", load_relevant_blocks
 
 
 def card_block_matching(cards, blocks, project_id):
-    print("Check for new additions : ", cards)
-    print("Blocks : ", blocks)
+    #print("Check for new additions : ", cards)
+    #print("Blocks : ", blocks)
 
     messages = [
         {
@@ -225,7 +225,7 @@ def card_block_matching(cards, blocks, project_id):
     merge_requests = merge_requests_json["merge_requests"]
 
 
-    print("Merge Requests : ", content)
+    #print("Merge Requests : ", content)
 
     usage_model.update_usage(project_id, "card_block_matching", config.config["workflow_llm"], response["tokens"]["prompt_tokens"], response["tokens"]["completion_tokens"])
 
@@ -238,7 +238,7 @@ def card_block_matching(cards, blocks, project_id):
       "project_id": km["TT_PROJECT_ID"]
     }
     tracker_res = tc.trace_llm(tracker_llm_model, messages, response, params)
-    print("Tracker Response : ", tracker_res)
+    #print("Tracker Response : ", tracker_res)
 
 
     matching_usage = {
@@ -311,8 +311,8 @@ cardBlockMatchingNode.set_function("card_block_matching", card_block_matching, {
 
 
 def merge_blocks(cards, card_dict, merge_requests, project_id):
-    print("Merge blocks : ", merge_requests, len(merge_requests))
-    print("Card Dict : ", card_dict)
+    #print("Merge blocks : ", merge_requests, len(merge_requests))
+    #print("Card Dict : ", card_dict)
 
     block_data = []
 

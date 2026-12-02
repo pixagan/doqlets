@@ -57,7 +57,7 @@ vector_store = ChromaNode("ChromaNode", config={"db_path": km["CHROMA_PATH"]})
 cleanup_llm = LLM('Cleanup_LLM', config=llm_config)
 
 def data_to_cards(data, project_id):
-    print("Convert data into cards")
+    #print("Convert data into cards")
 
     #print(data)
 
@@ -348,8 +348,8 @@ mergeCardsToTagsNode.set_function("merge_cards_to_tags", merge_cards_to_tags, {}
 
 
 def push_cards_to_db(cards):
-    print("Push cards to db")
-    print(cards)
+    #print("Push cards to db")
+    #print(cards)
 
     card_id_maps = {}
 
@@ -405,7 +405,7 @@ pushCardsToDBNode.set_function("push_cards_to_db", push_cards_to_db, {}, pushCar
 
 def prep_vectorstore_cards(cards):
 
-    print("Vectorize cards")
+    #print("Vectorize cards")
 
     documents = []
     metadatas = []

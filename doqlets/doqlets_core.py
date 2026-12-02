@@ -204,13 +204,13 @@ class Doqlets:
 
             doc      = await self.db.load_document_id("documents", doc_id)
 
-            print("doc ", doc)
+            #print("doc ", doc)
 
             document = self.document_manager.load_document(project_id, str(doc["_id"]), doc["source"])
 
             #document = await self.db.load_document("document_data", {"document_id": str(doc["_id"])})
             
-            print("document ", document)
+            #print("document ", document)
 
             document["_id"] = str(document["_id"])
 
@@ -355,7 +355,7 @@ class Doqlets:
             flow_res = await self.task_manager.run_task(self.addToBlockFlow, a2p_inputs)
 
             #flow_res = addToPagesFlow.run(a2p_inputs)
-            print("Flow Res : ", flow_res)
+            #print("Flow Res : ", flow_res)
 
             a2p_model = {
                 "project_id": self.km["TT_PROJECT_ID"],
@@ -383,7 +383,7 @@ class Doqlets:
                 "doc_id": str(created_document.inserted_id),
             }
 
-            print("merged_blocks ", merged_blocks)
+            #print("merged_blocks ", merged_blocks)
 
 
         except Exception as e:
@@ -408,7 +408,7 @@ class Doqlets:
             # context = block_create.context
             # block_description = block_create.block_description
 
-            print("New Block ", title, block_type, rules, context, block_description)
+            #print("New Block ", title, block_type, rules, context, block_description)
 
             newBlock = {
                 "project_id":project_id,
@@ -451,11 +451,11 @@ class Doqlets:
 
         try:
 
-            print("Loading block meta ", project_id, block_id)
+            #print("Loading block meta ", project_id, block_id)
 
             cblock_meta = await self.db.load_document("block_rules", {"block_id":block_id})
 
-            print("Block ", cblock_meta)
+            #print("Block ", cblock_meta)
 
             cblock_meta["_id"] = str(cblock_meta["_id"])
 
@@ -469,6 +469,8 @@ class Doqlets:
     async def index_block_data(self, project_id, block_id):
 
         try:
+
+            print("Finding relevant pieces of information to add to the block")
 
             inputs = {
                 "block_id": block_id,
@@ -577,11 +579,11 @@ class Doqlets:
 
             #new_rules  = chat_in.new_rules
 
-            print("New rules ", project_id, block_id, new_rules)
+            #print("New rules ", project_id, block_id, new_rules)
 
             crules = await self.db.load_document("block_rules", {"block_id":block_id})
 
-            print("Current rules ", crules)
+            #print("Current rules ", crules)
 
             crules["rules"] = new_rules
             await self.db.update_document_id("block_rules", str(crules["_id"]), crules)
@@ -626,7 +628,7 @@ class Doqlets:
             # model  = chat_in.model
             
 
-            print("Chatting with blocks ", query, model, blocks)
+            #print("Chatting with blocks ", query, model, blocks)
 
             block_response = ""
 
@@ -704,7 +706,7 @@ class Doqlets:
 
             usage = await self.db.load_document("cost", {"project_id":project_id})
 
-            print("Usage : ", usage)
+            #print("Usage : ", usage)
 
             usage["_id"] = str(usage["_id"])
 
@@ -724,7 +726,7 @@ class Doqlets:
 
             logs = await self.db.load_documents("action_log", {"project_id":project_id})
 
-            print("logs ", logs)
+            #print("logs ", logs)
 
             for log in logs:
                 log["_id"] = str(log["_id"])
