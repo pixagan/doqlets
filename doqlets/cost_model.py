@@ -21,7 +21,7 @@ from laeyerz.utils.KeyManager import KeyManager
 class UsageModel:
 
     def __init__(self):
-        print("Usage Model")
+        #print("Usage Model")
 
         self.km            = KeyManager()
 
@@ -54,7 +54,7 @@ class UsageModel:
         
 
     def get_costs(self, project_id):
-        print("Load Cost Estimate")
+        #print("Load Cost Estimate")
 
         cost_model = self.db.load_documents("cost", {"project_id": project_id})
 

@@ -23,7 +23,7 @@ class DocumentManager(Node):
 
     def __init__(self, name='DocManager', config={}):
         super().__init__(name, config)
-        print("Document Manager")
+        #print("Document Manager")
         #self.km = km["FileStore"]
 
         self.db = MongoNode("DoqletsDB", config={"MONGO_URI": config["MONGO_URI"], "MONGO_DB": config["MONGO_DB"]})
@@ -32,7 +32,7 @@ class DocumentManager(Node):
 
 
     def add_document(self, project_id, doc_id, data, title, storage_mode="file", metadata={}):
-        print("Add Document")
+        #print("Add Document")
 
 
         if(storage_mode == "db"):

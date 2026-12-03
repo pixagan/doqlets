@@ -324,6 +324,8 @@ def merge_blocks(cards, card_dict, merge_requests, project_id):
 
     merged_block_usage = []
 
+    print("Found ", len(merge_requests), " blocks to update")
+
     for req in merge_requests:
 
         if(len(req["relevant_cards"]) > 0):

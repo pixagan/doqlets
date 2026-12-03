@@ -23,7 +23,7 @@ from laeyerz.flow.Node import Node
 class ChromaNode(Node):
     
     def __init__(self, name, config={}):
-        print(f"Initializing ChromaNode {name}")
+        #print(f"Initializing ChromaNode {name}")
         super().__init__(name, config)
 
         self.db_path = config["db_path"]
@@ -31,7 +31,7 @@ class ChromaNode(Node):
         self.client = chromadb.PersistentClient(
             path=str(self.db_path)
         )
-        print(f"ChromaClient initialized at {self.db_path}")
+        #print(f"ChromaClient initialized at {self.db_path}")
 
         self.add_actions()
         

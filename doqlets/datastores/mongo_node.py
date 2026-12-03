@@ -35,7 +35,7 @@ class MongoNode(Node):
         super().__init__(node_name, config)
         self.client = MongoClient(config.get('MONGO_URI'))
         self.db     = self.client[config.get('MONGO_DB')]
-        print("MongoNode initialized", self.client, self.db, config.get('MONGO_URI'), config.get('MONGO_DB'))
+        #print("MongoNode initialized", self.client, self.db, config.get('MONGO_URI'), config.get('MONGO_DB'))
        
 
 
@@ -69,7 +69,7 @@ class MongoNode(Node):
 
     def create_many(self, collection_name, data_list):
         
-        print("Creating many",collection_name, data_list)
+        #print("Creating many",collection_name, data_list)
         
         self.db[collection_name].insert_many(data_list)
         

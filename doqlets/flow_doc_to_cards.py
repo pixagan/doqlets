@@ -287,7 +287,7 @@ determineConnectionsNode.set_function("determine_connections", determine_connect
 
 
 def merge_cards_to_tags(cards, project_id, document_id):
-    print("Merge cards to pages")
+    #print("Merge cards to pages")
 
     for card in cards:
         #card_title = card["title"]

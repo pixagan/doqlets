@@ -110,7 +110,7 @@ class OpenAINode(Node):
     
 
     def setup(self):
-        print(f"Setting up node {self.name}")
+        pass
 
     #def call_llm(self, inputs):
     def call_llm(self, messages, tools=[], model='gpt-6.1'):

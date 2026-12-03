@@ -64,6 +64,8 @@ class Doqlets:
 
     def __init__(self):
 
+        print("Setting up Doqlets")
+
         self.km            = KeyManager()
 
 

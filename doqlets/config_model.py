@@ -16,7 +16,7 @@
 class ConfigModel:
 
     def __init__(self):
-        print("Config Model")
+        #print("Config Model")
 
         self.config = {
             "block_llm":"gpt-6.1-terra", #"gpt-5.1",
