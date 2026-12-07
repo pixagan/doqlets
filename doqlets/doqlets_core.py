@@ -552,6 +552,22 @@ class Doqlets:
         return blocks
 
 
+
+    async def load_block_id(self, block_id):
+
+        try:
+
+            cblock = await self.db.load_document_id("blocks", block_id)
+            cblock["_id"] = str(cblock["_id"])
+
+        except Exception as e:
+            print("Error loading block ", e)
+            return []
+            
+            
+        return cblock
+
+
     
     async def update_block_content(self, project_id, block_id, text):
 

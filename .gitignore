@@ -19,6 +19,7 @@
 /doqlets/datastores/DataStore.py
 /doqlets/datastores/SqliteNode.py
 /quickstart/test_qs.py
+/quickstart/test_load_block.py
 
 
 /doqlets.egg-info

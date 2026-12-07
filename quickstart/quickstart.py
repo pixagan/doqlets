@@ -72,6 +72,9 @@ Support: Understood. We'll investigate the performance issue and add PDF export 
     returned_doc, merged_blocks = await doq.add_document(project_id, document2_text, document2_title)
 
 
+    cblock = await doq.load_block_id(new_block1["_id"])
+    print("Block : ", cblock)
+
 
 
     # chat with the blocks
