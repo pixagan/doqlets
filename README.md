@@ -14,9 +14,8 @@ This version of doqlets is available at the Apache 2.0 license.
 ### Dependencies
 Doqlets is is built on the Laeyerz library (graph based workflow builder).Laeyerz has only basic python dependencies and can be downloaded from git.
 
-It uses a Mongo db to store blocks and OpenAI's LLM for LLM calls (more coming soom). ( An Sqlite option will be available soon)
+It uses a Mongo db as its Data Store and OpenAI's LLM for LLM calls (more llm options coming soom). ( An Sqlite datastore option will be available soon)
 
-It also uses ChromaDB as a vector store.
 Below are quick links to installation instructions for all of these.
 
 | Dependency | Installation Reference | 
@@ -24,7 +23,6 @@ Below are quick links to installation instructions for all of these.
 | Laeyerz | https://laeyerz.com/docs/getting-started |
 | OpenAI SDK | https://developers.openai.com/api/reference/python |
 | Mongo DB | https://www.mongodb.com/try/download/community |
-| Chroma DB | https://docs.trychroma.com/docs/overview/getting-started |
 
 #### Checkout the Dependencies.md file for how to install dependencies
 
@@ -57,7 +55,6 @@ Parameters to be included in your .env
 | OPENAI_API_KEY | your-openai-api-key |
 | MONGO_URI | path to you mongodb server |
 | MONGO_DB | Mongo database name on server |
-| CHROMA_PATH |  path to chroma data store |
 | FILE_STORE | path to a file store where copies of files can be stored instead of on DB (upcoming) |
 
 

@@ -14,7 +14,7 @@ pip install -e .
 pip install openai
 
 
-## Chroma DB
+## Chroma DB (for future releases with Vector Store)
 
 pip install chromadb
 

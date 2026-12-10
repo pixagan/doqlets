@@ -36,7 +36,7 @@ from laeyerz.observe.tower_connector import TowerConnector
 
 from doqlets.datastores.mongo_node import MongoNode
 from doqlets.datastores.mongoasync_node import MongoAsyncNode
-from doqlets.datastores.chroma_node import ChromaNode
+#from doqlets.datastores.chroma_node import ChromaNode
 
 
 from doqlets.action_log import ActionLog
@@ -71,7 +71,7 @@ class Doqlets:
 
         #self.db = MongoNode("DoqletsDB", config={"MONGO_URI": self.km["MONGO_URI"], "MONGO_DB": self.km["MONGO_DB"]})
         self.db = MongoAsyncNode("DoqletsDBAsync", config={"MONGO_URI": self.km["MONGO_URI"], "MONGO_DB": self.km["MONGO_DB"]})
-        self.vstore = ChromaNode("ChromaNode", config={"db_path": self.km["CHROMA_PATH"]})
+        #self.vstore = ChromaNode("ChromaNode", config={"db_path": self.km["CHROMA_PATH"]})
 
      
         self.addToBlockFlow = addToPagesFlow
@@ -412,13 +412,13 @@ class Doqlets:
 
             #print("New Block ", title, block_type, rules, context, block_description)
 
+            uid = title.strip().lower().replace(" ", "_")
+
             newBlock = {
                 "project_id":project_id,
-                "page_id":"",
                 "title":title,
                 "block_type":block_type,
-                "position":0,
-                "uid":"",
+                "uid":uid,
                 "content":"",
                 "connections":[],
                 "tags":[],
@@ -637,16 +637,12 @@ class Doqlets:
 
 
 
+
+    # cold, depreciated with answer query
     async def chat_blocks(self, project_id, query, blocks, model=""):
 
         try:
 
-            # query  = chat_in.query
-            # blocks = chat_in.blocks
-            # model  = chat_in.model
-            
-
-            #print("Chatting with blocks ", query, model, blocks)
 
             block_response = ""
 

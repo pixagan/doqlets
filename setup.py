@@ -16,7 +16,6 @@ setup(
     packages=find_packages(),
     install_requires=[
         "laeyerz",
-        "chromadb",
         "python-dotenv",
         'uuid',
         "pymongo",

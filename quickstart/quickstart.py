@@ -80,7 +80,7 @@ Support: Understood. We'll investigate the performance issue and add PDF export 
     # chat with the blocks
     blocks = [new_block1["_id"], new_block2["_id"]]
 
-    chat_response = await doq.chat_blocks(project_id, "What is the key issue the customer is facing?", blocks)
+    chat_response = await doq.answer_query(project_id, "What is the key issue the customer is facing?", blocks)
     print("Chat Response : ", chat_response)
 
 

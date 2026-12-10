@@ -503,24 +503,33 @@ collateAINode.set_function("collate_ai_usage", collate_ai_usage, {}, collateAINo
 docToCardsFlow = Flow("DocToCardsFlow")
 
 
+#Adding Nodes ----------
+
 docToCardsFlow.add_node(dataToCardsNode)
 #dataToCardsFlow.add_node(tagCardsNode)
 docToCardsFlow.add_node(mergeCardsToTagsNode)
 docToCardsFlow.add_node(pushCardsToDBNode)
-docToCardsFlow.add_node(prepVectorstoreCardsNode)
-docToCardsFlow.add_node(vector_store)
+#docToCardsFlow.add_node(prepVectorstoreCardsNode)
+#docToCardsFlow.add_node(vector_store)
 docToCardsFlow.add_node(collateAINode)
 
+
+# Adding Edges -----------
 
 docToCardsFlow.add_edge("START", "DataToCards|data_to_cards")
 docToCardsFlow.add_edge("DataToCards|data_to_cards", "MergeCardsToTags|merge_cards_to_tags")
 docToCardsFlow.add_edge("MergeCardsToTags|merge_cards_to_tags", "PushCardsToDB|push_cards_to_db")
 
-docToCardsFlow.add_edge("PushCardsToDB|push_cards_to_db", "PrepVectorstoreCards|prep_vectorstore_cards")
-docToCardsFlow.add_edge("PrepVectorstoreCards|prep_vectorstore_cards", "ChromaNode|add_documents")
-docToCardsFlow.add_edge("ChromaNode|add_documents", "CollateAIUsage|collate_ai_usage")
+#docToCardsFlow.add_edge("PushCardsToDB|push_cards_to_db", "PrepVectorstoreCards|prep_vectorstore_cards")
+docToCardsFlow.add_edge("PushCardsToDB|push_cards_to_db", "CollateAIUsage|collate_ai_usage")
+#docToCardsFlow.add_edge("PrepVectorstoreCards|prep_vectorstore_cards", "ChromaNode|add_documents")
+#docToCardsFlow.add_edge("ChromaNode|add_documents", "CollateAIUsage|collate_ai_usage")
+
 docToCardsFlow.add_edge("CollateAIUsage|collate_ai_usage", "END")
 
+
+
+# Adding Data Connections -----------
 
 docToCardsFlow.add_data_source("DataToCards|data_to_cards|data", "INPUTS|data")
 docToCardsFlow.add_data_source("DataToCards|data_to_cards|project_id", "INPUTS|project_id")
@@ -529,18 +538,17 @@ docToCardsFlow.add_data_source("DataToCards|data_to_cards|project_id", "INPUTS|p
 #docToCardsFlow.add_data_source("TagCards|tag_cards|pages", "LoadPages|load_pages|pages")
 
 docToCardsFlow.add_data_source("MergeCardsToTags|merge_cards_to_tags|cards", "DataToCards|data_to_cards|cards")
-#docToCardsFlow.add_data_source("MergeCardsToTags|merge_cards_to_tags|tag_cards", "TagCards|tag_cards|tag_cards")
 docToCardsFlow.add_data_source("MergeCardsToTags|merge_cards_to_tags|project_id", "INPUTS|project_id")
 docToCardsFlow.add_data_source("MergeCardsToTags|merge_cards_to_tags|document_id", "INPUTS|document_id")
 
 docToCardsFlow.add_data_source("PushCardsToDB|push_cards_to_db|cards", "MergeCardsToTags|merge_cards_to_tags|merged_cards")
 
 
-docToCardsFlow.add_data_source("PrepVectorstoreCards|prep_vectorstore_cards|cards", "MergeCardsToTags|merge_cards_to_tags|merged_cards")
+# docToCardsFlow.add_data_source("PrepVectorstoreCards|prep_vectorstore_cards|cards", "MergeCardsToTags|merge_cards_to_tags|merged_cards")
 
-docToCardsFlow.add_data_source("ChromaNode|add_documents|documents", "PrepVectorstoreCards|prep_vectorstore_cards|documents")
-docToCardsFlow.add_data_source("ChromaNode|add_documents|metadata", "PrepVectorstoreCards|prep_vectorstore_cards|metadatas")
-docToCardsFlow.set_node_input("ChromaNode|add_documents|collection_name", "doqlets")
+# docToCardsFlow.add_data_source("ChromaNode|add_documents|documents", "PrepVectorstoreCards|prep_vectorstore_cards|documents")
+# docToCardsFlow.add_data_source("ChromaNode|add_documents|metadata", "PrepVectorstoreCards|prep_vectorstore_cards|metadatas")
+# docToCardsFlow.set_node_input("ChromaNode|add_documents|collection_name", "doqlets")
 
 
 docToCardsFlow.add_data_source("CollateAIUsage|collate_ai_usage|project_id", "INPUTS|project_id")

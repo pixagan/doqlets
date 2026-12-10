@@ -20,6 +20,7 @@
 /doqlets/datastores/SqliteNode.py
 /quickstart/test_qs.py
 /quickstart/test_load_block.py
+/quickstart/compare_block_merge.py
 
 
 /doqlets.egg-info
